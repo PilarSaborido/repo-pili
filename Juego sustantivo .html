@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Aventura de los Sustantivos</title>
+  <!-- Fuentes amigables para primaria -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       VARIABLES Y ESTILOS BASE
+       ========================================================================== */
+    :root {
+      --bg-sky-1: #60a5fa;
+      --bg-sky-2: #a78bfa;
+      --bg-sky-3: #f472b6;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --primary: #6366f1;
+      --primary-dark: #4338ca;
+      --secondary: #f59e0b;
+      --secondary-dark: #d97706;
+      --success: #22c55e;
+      --success-dark: #15803d;
+      --danger: #f43f5e;
+      --danger-dark: #be123c;
+      --info: #0ea5e9;
+      --info-dark: #0369a1;
+      --purple: #a855f7;
+      --purple-dark: #7e22ce;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-card: 0 12px 30px rgba(30, 41, 59, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 45%, #fce7f3 100%);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Fondo decorativo con formas suaves flotantes */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.35;
+      filter: blur(2px);
+      animation: floatShape 12s ease-in-out infinite;
+    }
+    .bg-shape.s1 { width: 220px; height: 220px; background: #93c5fd; top: -40px; left: -50px; }
+    .bg-shape.s2 { width: 180px; height: 180px; background: #f9a8d4; bottom: 5%; right: -40px; animation-delay: -4s; }
+    .bg-shape.s3 { width: 140px; height: 140px; background: #fde047; top: 45%; left: 5%; animation-delay: -7s; }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-25px) scale(1.06); }
+    }
+
+    h1, h2, h3, .font-title {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    /* ==========================================================================
+       BARRA SUPERIOR (HEADER)
+       ========================================================================== */
+    .top-bar {
+      width: 100%;
+      max-width: 980px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+      border: 2px solid #e0e7ff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .brand-pill:hover { transform: scale(1.03); }
+    .brand-pill span {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .star-counter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3c7;
+      border: 2px solid #fbbf24;
+      color: #b45309;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       BOTONES 3D INFANTILES
+       ========================================================================== */
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s;
+      user-select: none;
+      color: white;
+      position: relative;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #818cf8 0%, var(--primary) 100%);
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+    .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 var(--primary-dark); }
+
+    .btn-success {
+      background: linear-gradient(180deg, #4ade80 0%, var(--success) 100%);
+      box-shadow: 0 5px 0 var(--success-dark);
+    }
+    .btn-success:active:not(:disabled) { box-shadow: 0 1px 0 var(--success-dark); }
+
+    .btn-warning {
+      background: linear-gradient(180deg, #fbbf24 0%, var(--secondary) 100%);
+      box-shadow: 0 5px 0 var(--secondary-dark);
+      color: #fff;
+    }
+    .btn-warning:active:not(:disabled) { box-shadow: 0 1px 0 var(--secondary-dark); }
+
+    .btn-info {
+      background: linear-gradient(180deg, #38bdf8 0%, var(--info) 100%);
+      box-shadow: 0 5px 0 var(--info-dark);
+    }
+    .btn-info:active:not(:disabled) { box-shadow: 0 1px 0 var(--info-dark); }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #c084fc 0%, var(--purple) 100%);
+      box-shadow: 0 5px 0 var(--purple-dark);
+    }
+    .btn-purple:active:not(:disabled) { box-shadow: 0 1px 0 var(--purple-dark); }
+
+    .btn-danger {
+      background: linear-gradient(180deg, #fb7185 0%, var(--danger) 100%);
+      box-shadow: 0 5px 0 var(--danger-dark);
+    }
+    .btn-danger:active:not(:disabled) { box-shadow: 0 1px 0 var(--danger-dark); }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+    .btn-white:active:not(:disabled) { box-shadow: 0 1px 0 #cbd5e1; }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      border-radius: 12px;
+    }
+    .btn-icon {
+      padding: 8px 12px;
+      font-size: 1.15rem;
+      border-radius: 14px;
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y PANTALLAS
+       ========================================================================== */
+    .app-container {
+      width: 100%;
+      max-width: 960px;
+      padding: 8px 16px 40px;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      border: 3px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* ==========================================================================
+       PANTALLA 1: BIENVENIDA Y SELECCIÓN DE PERSONAJE
+       ========================================================================== */
+    .hero-banner {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--primary-dark);
+      text-shadow: 0 3px 0 #e0e7ff;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px;
+      margin: 22px 0 26px;
+    }
+
+    .char-card {
+      background: #f8fafc;
+      border: 3px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .char-card:hover {
+      transform: translateY(-5px);
+      border-color: #a5b4fc;
+      background: #eef2ff;
+    }
+    .char-card.selected {
+      border-color: var(--primary);
+      background: #eef2ff;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2), 0 10px 20px rgba(99, 102, 241, 0.15);
+      transform: translateY(-4px);
+    }
+    .char-card.selected::after {
+      content: "✓ ¡Elegido!";
+      position: absolute;
+      top: -12px;
+      right: 12px;
+      background: var(--success);
+      color: white;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 var(--success-dark);
+    }
+    .char-svg-wrap {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 10px;
+      animation: bounceGentle 3s ease-in-out infinite;
+    }
+    .char-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      color: var(--text-main);
+    }
+    .char-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    @keyframes bounceGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ==========================================================================
+       PANTALLA 2: MAPA DE AVENTURA (6 NIVELES)
+       ========================================================================== */
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .companion-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #eef2ff;
+      padding: 10px 16px;
+      border-radius: 18px;
+      border: 2px solid #c7d2fe;
+    }
+    .companion-mini svg { width: 52px; height: 52px; flex-shrink: 0; }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .level-card {
+      background: white;
+      border-radius: 22px;
+      padding: 20px;
+      border: 3px solid #e2e8f0;
+      box-shadow: 0 8px 0 #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .level-card:hover {
+      transform: translateY(-5px);
+    }
+    .level-card.theme-1 { border-color: #60a5fa; box-shadow: 0 7px 0 #3b82f6; }
+    .level-card.theme-2 { border-color: #f472b6; box-shadow: 0 7px 0 #db2777; }
+    .level-card.theme-3 { border-color: #34d399; box-shadow: 0 7px 0 #059669; }
+    .level-card.theme-4 { border-color: #fbbf24; box-shadow: 0 7px 0 #d97706; }
+    .level-card.theme-5 { border-color: #a78bfa; box-shadow: 0 7px 0 #7c3aed; }
+    .level-card.theme-6 {
+      border-color: #fb7185;
+      box-shadow: 0 7px 0 #e11d48;
+      background: linear-gradient(135deg, #fff1f2 0%, #fef9c3 100%);
+    }
+
+    .level-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .level-badge {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .level-stars {
+      font-size: 1.35rem;
+      letter-spacing: 2px;
+    }
+    .level-icon {
+      font-size: 2.3rem;
+      margin-right: 8px;
+    }
+    .level-title-row {
+      display: flex;
+      align-items: center;
+    }
+    .level-title {
+      font-size: 1.25rem;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+    .level-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       PANTALLA 3: JUEGO ACTIVO
+       ========================================================================== */
+    .game-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      background: #e2e8f0;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4ade80, #22c55e, #10b981);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hud-pill {
+      background: white;
+      border: 2px solid #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .streak-pill {
+      background: #fff7ed;
+      border-color: #fb923c;
+      color: #c2410c;
+    }
+
+    /* Mascota y bocadillo de diálogo */
+    .companion-stage {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 100%);
+      padding: 14px 18px;
+      border-radius: 22px;
+      border: 2px solid #c7d2fe;
+    }
+    .companion-avatar {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+    .companion-avatar.happy { animation: jumpHappy 0.5s ease 2; }
+    .companion-avatar.think { animation: wiggle 0.45s ease; }
+
+    @keyframes jumpHappy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.08); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-8deg); }
+      75% { transform: rotate(8deg); }
+    }
+
+    .speech-bubble {
+      background: white;
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 2px solid #cbd5e1;
+      flex: 1;
+      font-size: 1.04rem;
+      line-height: 1.4;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+    .speech-bubble.correct-msg {
+      border-color: var(--success);
+      background: #f0fdf4;
+      color: #166534;
+    }
+    .speech-bubble.wrong-msg {
+      border-color: var(--secondary);
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    /* Tarjeta de pregunta */
+    .question-box {
+      text-align: center;
+      padding: 10px 6px 6px;
+    }
+    .question-tag {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .question-prompt {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.25rem, 3.2vw, 1.65rem);
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+    .word-showcase {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 3px solid #f59e0b;
+      padding: 14px 28px;
+      border-radius: 22px;
+      margin: 6px auto 22px;
+      box-shadow: 0 6px 0 #d97706;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+      color: #78350f;
+    }
+    .word-showcase .emoji-big { font-size: 2.3rem; }
+    .cap-highlight {
+      color: #dc2626;
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+    }
+
+    /* Opciones de respuesta */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .option-btn {
+      background: #f8fafc;
+      color: var(--text-main);
+      border: 3px solid #cbd5e1;
+      box-shadow: 0 5px 0 #cbd5e1;
+      border-radius: 18px;
+      padding: 16px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #eef2ff;
+      border-color: #818cf8;
+      box-shadow: 0 5px 0 #818cf8;
+      transform: translateY(-2px);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #818cf8;
+    }
+    .option-btn.correct {
+      background: #dcfce7 !important;
+      border-color: var(--success) !important;
+      box-shadow: 0 5px 0 var(--success-dark) !important;
+      color: #14532d !important;
+    }
+    .option-btn.wrong {
+      background: #ffe4e6 !important;
+      border-color: var(--danger) !important;
+      box-shadow: 0 5px 0 var(--danger-dark) !important;
+      color: #881337 !important;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* Selector doble para Nivel 5 (Género y Número) */
+    .dual-selector-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin: 12px 0 18px;
+    }
+    .selector-group {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .selector-group h4 {
+      font-family: 'Fredoka', sans-serif;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+    .toggle-row {
+      display: flex;
+      gap: 10px;
+    }
+    .toggle-pill {
+      flex: 1;
+      padding: 12px 8px;
+      border-radius: 14px;
+      border: 3px solid #cbd5e1;
+      background: white;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .toggle-pill.selected {
+      background: #e0e7ff;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 4px 0 var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Tarjeta introductoria del Nivel 1 */
+    .intro-definition-card {
+      background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 100%);
+      border: 3px solid #38bdf8;
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .def-quote {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      color: #0f172a;
+      background: white;
+      padding: 16px;
+      border-radius: 16px;
+      border: 2px dashed #0284c7;
+      margin: 14px 0 18px;
+      line-height: 1.4;
+    }
+    .def-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pillar {
+      background: white;
+      border-radius: 16px;
+      padding: 12px 8px;
+      border: 2px solid #bae6fd;
+      font-weight: 700;
+    }
+    .pillar span { display: block; font-size: 1.8rem; margin-bottom: 4px; }
+
+    .next-action-wrap {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       PANTALLA 4: RESULTADOS DEL NIVEL
+       ========================================================================== */
+    .result-card {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .result-stars {
+      font-size: 3.4rem;
+      margin: 10px 0;
+      letter-spacing: 8px;
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 18px 0 24px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 22px;
+      min-width: 125px;
+    }
+    .stat-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+    }
+    .stat-lbl {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MODAL: LIBRO MÁGICO (GUÍA DE REPASO)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      border-radius: 26px;
+      border: 4px solid #a5b4fc;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-header {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .guide-section {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .guide-section h3 {
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .guide-pill {
+      background: white;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border-left: 5px solid var(--primary);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       CONFETI EN CANVAS
+       ========================================================================== */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    /* Ajustes móviles */
+    @media (max-width: 600px) {
+      .card { padding: 16px; }
+      .companion-stage { flex-direction: column; text-align: center; gap: 10px; }
+      .top-bar { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Formas decorativas de fondo -->
+  <div class="bg-shapes">
+    <div class="bg-shape s1"></div>
+    <div class="bg-shape s2"></div>
+    <div class="bg-shape s3"></div>
+  </div>
+
+  <!-- Canvas para confeti de celebración -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Barra superior fija -->
+  <header class="top-bar">
+    <div class="brand-pill" onclick="goHome()" title="Volver al inicio">
+      <span style="font-size: 1.5rem;">🏰</span>
+      <span>Aventura de los Sustantivos</span>
+    </div>
+    <div class="top-controls">
+      <div class="star-counter" title="Estrellas conseguidas">
+        <span>⭐</span>
+        <span id="total-stars-display">0 / 18</span>
+      </div>
+      <button class="btn btn-purple btn-sm" onclick="openBook()" title="Abrir Libro Mágico de repaso">
+        📖 Libro Mágico
+      </button>
+      <button id="btn-music" class="btn btn-white btn-icon" onclick="toggleMusic()" title="Activar o desactivar música">
+        🎵
+      </button>
+      <button id="btn-sfx" class="btn btn-white btn-icon" onclick="toggleSfx()" title="Activar o desactivar sonidos">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenedor principal -->
+  <main class="app-container">
+
+    <!-- ==================== PANTALLA 1: INICIO / PERSONAJES ==================== -->
+    <section id="screen-welcome" class="screen active">
+      <div class="card">
+        <div class="hero-banner">
+          <h1 class="hero-title">¡Bienvenido a la Aventura de los Sustantivos! ✨</h1>
+          <p class="hero-subtitle">
+            Elige a tu compañero de aventuras para explorar el mundo de los nombres, conseguir estrellas y ganar el Gran Trofeo.
+          </p>
+        </div>
+
+        <div class="char-grid" id="character-grid">
+          <!-- Se rellena dinámicamente con los 4 personajes SVG -->
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <button class="btn btn-success" style="font-size: 1.25rem; padding: 14px 32px;" onclick="startAdventure()">
+            🚀 ¡Empezar Aventura!
+          </button>
+          <button class="btn btn-info" onclick="openBook()">
+            📖 Leer el Libro Mágico
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: MAPA DE AVENTURA ==================== -->
+    <section id="screen-map" class="screen">
+      <div class="card">
+        <div class="map-header">
+          <div>
+            <h2 style="font-size: 1.7rem; color: var(--primary-dark);">🗺️ Mapa de la Aventura</h2>
+            <p style="color: var(--text-muted);">Elige un nivel para practicar y ganar hasta 3 estrellas.</p>
+          </div>
+          <div class="companion-mini">
+            <div id="map-companion-svg"></div>
+            <div>
+              <div id="map-companion-name" class="font-title" style="font-size: 1.05rem; color: var(--primary-dark);"></div>
+              <button class="btn btn-white btn-sm" style="margin-top: 4px; padding: 4px 10px; font-size: 0.82rem;" onclick="showScreen('screen-welcome')">
+                Cambiar personaje
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="levels-grid" id="levels-grid">
+          <!-- Se rellena dinámicamente con los 6 niveles -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: JUEGO ACTIVO ==================== -->
+    <section id="screen-game" class="screen">
+      <div class="card">
+        <!-- HUD Superior del Nivel -->
+        <div class="game-hud">
+          <button class="btn btn-white btn-sm" onclick="goToMap()">⬅️ Mapa</button>
+          <div class="progress-wrap" title="Progreso del nivel">
+            <div class="progress-fill" id="game-progress"></div>
+          </div>
+          <div class="hud-pill" id="hud-counter">1 / 6</div>
+          <div class="hud-pill streak-pill" id="hud-streak">🔥 Racha: 0</div>
+        </div>
+
+        <!-- Compañero + Bocadillo -->
+        <div class="companion-stage">
+          <div class="companion-avatar" id="game-companion-svg"></div>
+          <div class="speech-bubble" id="companion-speech">
+            ¡Vamos allá! Lee con atención y elige la respuesta correcta.
+          </div>
+        </div>
+
+        <!-- Área dinámica de la pregunta o intro -->
+        <div id="game-content"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 4: RESULTADOS ==================== -->
+    <section id="screen-result" class="screen">
+      <div class="card result-card">
+        <div id="result-companion-svg" style="width: 110px; height: 110px; margin: 0 auto;"></div>
+        <h2 id="result-title" style="font-size: 2rem; color: var(--primary-dark); margin-top: 8px;">¡Nivel Completado!</h2>
+        <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+        <p id="result-message" style="font-size: 1.1rem; color: var(--text-muted); max-width: 520px; margin: 0 auto;"></p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <div class="stat-val" id="res-correct">0/0</div>
+            <div class="stat-lbl">Aciertos</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="res-streak">0</div>
+            <div class="stat-lbl">Mejor Racha 🔥</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="res-stars-earned">+3 ⭐</div>
+            <div class="stat-lbl">Estrellas</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <button class="btn btn-warning" onclick="replayCurrentLevel()">🔄 Repetir Nivel</button>
+          <button class="btn btn-success" onclick="goToMap()">🗺️ Volver al Mapa</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: LIBRO MÁGICO ==================== -->
+  <div id="modal-book" class="modal-overlay" onclick="if(event.target === this) closeBook()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 style="font-size: 1.45rem;">📖 El Libro Mágico de los Sustantivos</h2>
+        <button class="btn btn-white btn-sm" onclick="closeBook()">✖ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-section" style="background: #eff6ff; border-color: #93c5fd;">
+          <h3>🌟 1. ¿Qué es un sustantivo?</h3>
+          <p style="font-size: 1.05rem; font-weight: 700; color: #1e3a8a;">
+            "Un nombre o sustantivo es una palabra que se utiliza para denominar a personas, animales, cosas o lugares."
+          </p>
+          <div class="guide-grid">
+            <div class="guide-pill" style="border-color: #3b82f6;">👩‍⚕️ <strong>Personas:</strong> niña, médico, abuelo, bombera.</div>
+            <div class="guide-pill" style="border-color: #10b981;">🐶 <strong>Animales:</strong> perro, delfín, mariposa, gato.</div>
+            <div class="guide-pill" style="border-color: #f59e0b;">🎸 <strong>Cosas:</strong> mochila, guitarra, reloj, libro.</div>
+            <div class="guide-pill" style="border-color: #ec4899;">🏔️ <strong>Lugares:</strong> ciudad, colegio, río, montaña.</div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>🏷️ 2. Común y Propio</h3>
+          <div class="guide-grid">
+            <div class="guide-pill" style="border-color: #0ea5e9;">
+              <strong>Común:</strong> nombra a cualquier ser u objeto sin distinguirlo. Va en minúscula.<br>
+              <em>Ej: perro, ciudad, niña, río, montaña, planeta.</em>
+            </div>
+            <div class="guide-pill" style="border-color: #ec4899;">
+              <strong>Propio:</strong> nombra a un ser o lugar concreto para diferenciarlo. ¡Siempre empieza con <strong>MAYÚSCULA</strong>!<br>
+              <em>Ej: Toby, Madrid, Lucía, Ebro, Teide, Marte.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>🐑 3. Individual y Colectivo</h3>
+          <div class="guide-grid">
+            <div class="guide-pill" style="border-color: #22c55e;">
+              <strong>Individual:</strong> en singular nombra a <strong>un solo</strong> ser u objeto.<br>
+              <em>Ej: oveja, abeja, pez, árbol, lobo, estrella, músico, barco, pájaro, diente.</em>
+            </div>
+            <div class="guide-pill" style="border-color: #8b5cf6;">
+              <strong>Colectivo:</strong> en singular nombra a un <strong>conjunto</strong> de seres u objetos.<br>
+              <em>Ej: rebaño, enjambre, banco, bosque, manada, constelación, orquesta, flota, bandada, dentadura.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>🦋 4. Animado e Inanimado</h3>
+          <div class="guide-grid">
+            <div class="guide-pill" style="border-color: #f59e0b;">
+              <strong>Animado:</strong> nombra a seres vivos (personas y animales) que tienen vida propia.<br>
+              <em>Ej: gato, bombera, delfín, mariposa, elefante.</em>
+            </div>
+            <div class="guide-pill" style="border-color: #64748b;">
+              <strong>Inanimado:</strong> nombra a objetos, cosas o lugares que no tienen vida propia.<br>
+              <em>Ej: mochila, guitarra, reloj, puente, montaña.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>⚖️ 5. Género y Número</h3>
+          <div class="guide-grid">
+            <div class="guide-pill" style="border-color: #6366f1;">
+              <strong>Género (Masculino / Femenino):</strong><br>
+              • Masculino: lleva <em>el / los</em> (el gato, los libros).<br>
+              • Femenino: lleva <em>la / las</em> (la gata, las mochilas).
+            </div>
+            <div class="guide-pill" style="border-color: #14b8a6;">
+              <strong>Número (Singular / Plural):</strong><br>
+              • Singular: uno solo (perro, flor).<br>
+              • Plural: varios, añadiendo <strong>-s</strong> o <strong>-es</strong> (perros, flores).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. SISTEMA DE AUDIO (WEB AUDIO API - SIN ARCHIVOS EXTERNOS)
+       ========================================================================== */
+    const SoundEngine = {
+      ctx: null,
+      sfxEnabled: true,
+      musicEnabled: false,
+      musicTimer: null,
+      noteIndex: 0,
+      // Melodía infantil alegre estilo marimba (frecuencias en Hz)
+      melody: [
+        523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33,
+        523.25, 587.33, 659.25, 523.25, 659.25, 783.99, 1046.50, 783.99
+      ],
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        } catch (e) {
+          console.warn('AudioContext no disponible:', e);
+        }
+      },
+
+      playTone(freq, duration = 0.15, type = 'sine', volume = 0.12, delay = 0) {
+        if (!this.sfxEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const now = this.ctx.currentTime + delay;
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      },
+
+      click() {
+        this.playTone(620, 0.07, 'triangle', 0.1);
+      },
+
+      correct() {
+        // Arpegio ascendente alegre
+        this.playTone(523.25, 0.14, 'triangle', 0.14, 0);
+        this.playTone(659.25, 0.14, 'triangle', 0.14, 0.08);
+        this.playTone(783.99, 0.22, 'sine', 0.16, 0.16);
+      },
+
+      wrong() {
+        // Sonido suave y simpático (nunca estridente)
+        this.playTone(300, 0.15, 'sine', 0.11, 0);
+        this.playTone(240, 0.22, 'sine', 0.11, 0.12);
+      },
+
+      victory() {
+        // Fanfarria de victoria
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((n, i) => this.playTone(n, 0.25, 'triangle', 0.15, i * 0.11));
+        this.playTone(1046.50, 0.45, 'sine', 0.16, 0.45);
+      },
+
+      startMusic() {
+        this.init();
+        if (!this.ctx || this.musicTimer) return;
+        this.musicTimer = setInterval(() => {
+          if (!this.musicEnabled || !this.ctx) return;
+          try {
+            const freq = this.melody[this.noteIndex % this.melody.length];
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const now = this.ctx.currentTime;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+            this.noteIndex++;
+          } catch (e) {}
+        }, 360);
+      },
+
+      stopMusic() {
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+      }
+    };
+
+    function toggleMusic() {
+      SoundEngine.musicEnabled = !SoundEngine.musicEnabled;
+      const btn = document.getElementById('btn-music');
+      if (SoundEngine.musicEnabled) {
+        SoundEngine.startMusic();
+        btn.textContent = '🎵';
+        btn.style.background = '#dcfce7';
+        btn.style.borderColor = '#22c55e';
+      } else {
+        SoundEngine.stopMusic();
+        btn.textContent = '🔇';
+        btn.style.background = '#ffffff';
+        btn.style.borderColor = '#cbd5e1';
+      }
+    }
+
+    function toggleSfx() {
+      SoundEngine.sfxEnabled = !SoundEngine.sfxEnabled;
+      const btn = document.getElementById('btn-sfx');
+      btn.textContent = SoundEngine.sfxEnabled ? '🔊' : '🔈';
+      if (SoundEngine.sfxEnabled) SoundEngine.click();
+    }
+
+    /* ==========================================================================
+       2. PERSONAJES ILUSTRADOS CON SVG PERSONALIZADOS
+       ========================================================================== */
+    const CHARACTERS = [
+      {
+        id: 'lumi',
+        name: 'Lumi el Búho',
+        desc: 'Sabio, curioso y experto en palabras.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="64" r="44" fill="#8b5cf6"/>
+          <ellipse cx="60" cy="76" rx="28" ry="26" fill="#ede9fe"/>
+          <polygon points="24,34 38,20 44,40" fill="#7c3aed"/>
+          <polygon points="96,34 82,20 76,40" fill="#7c3aed"/>
+          <circle cx="44" cy="54" r="15" fill="#ffffff"/>
+          <circle cx="76" cy="54" r="15" fill="#ffffff"/>
+          <circle cx="46" cy="54" r="7" fill="#1e293b"/>
+          <circle cx="74" cy="54" r="7" fill="#1e293b"/>
+          <circle cx="48" cy="51" r="2.5" fill="#ffffff"/>
+          <circle cx="76" cy="51" r="2.5" fill="#ffffff"/>
+          <polygon points="54,62 66,62 60,72" fill="#f59e0b"/>
+          <ellipse cx="22" cy="72" rx="10" ry="18" fill="#6d28d9" transform="rotate(-15 22 72)"/>
+          <ellipse cx="98" cy="72" rx="10" ry="18" fill="#6d28d9" transform="rotate(15 98 72)"/>
+          <rect x="44" y="102" width="10" height="6" rx="3" fill="#f59e0b"/>
+          <rect x="66" y="102" width="10" height="6" rx="3" fill="#f59e0b"/>
+        </svg>`
+      },
+      {
+        id: 'leo',
+        name: 'Leo el Explorador',
+        desc: 'Valiente y siempre listo para descubrir.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="66" r="38" fill="#fde68a"/>
+          <path d="M22,56 Q60,26 98,56 Z" fill="#059669"/>
+          <rect x="16" y="50" width="88" height="10" rx="5" fill="#047857"/>
+          <circle cx="60" cy="40" r="7" fill="#fbbf24"/>
+          <circle cx="46" cy="68" r="6" fill="#1e293b"/>
+          <circle cx="74" cy="68" r="6" fill="#1e293b"/>
+          <circle cx="48" cy="66" r="2" fill="#ffffff"/>
+          <circle cx="76" cy="66" r="2" fill="#ffffff"/>
+          <circle cx="36" cy="76" r="5" fill="#fca5a5" opacity="0.7"/>
+          <circle cx="84" cy="76" r="5" fill="#fca5a5" opacity="0.7"/>
+          <path d="M48,82 Q60,93 72,82" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'bita',
+        name: 'Bita la Robot',
+        desc: 'Súper rápida, brillante y muy divertida.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <line x1="60" y1="14" x2="60" y2="30" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="60" cy="14" r="7" fill="#f43f5e"/>
+          <rect x="22" y="30" width="76" height="68" rx="20" fill="#38bdf8"/>
+          <rect x="32" y="44" width="56" height="32" rx="12" fill="#0f172a"/>
+          <circle cx="47" cy="60" r="7" fill="#4ade80"/>
+          <circle cx="73" cy="60" r="7" fill="#4ade80"/>
+          <rect x="46" y="83" width="28" height="7" rx="3.5" fill="#e0f2fe"/>
+          <rect x="12" y="52" width="10" height="22" rx="5" fill="#0284c7"/>
+          <rect x="98" y="52" width="10" height="22" rx="5" fill="#0284c7"/>
+        </svg>`
+      },
+      {
+        id: 'draco',
+        name: 'Draco el Dragoncito',
+        desc: 'Simpático, mágico y amante de los libros.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="34,34 44,14 52,36" fill="#fbbf24"/>
+          <polygon points="86,34 76,14 68,36" fill="#fbbf24"/>
+          <circle cx="60" cy="66" r="40" fill="#22c55e"/>
+          <ellipse cx="60" cy="80" rx="26" ry="20" fill="#bbf7d0"/>
+          <circle cx="44" cy="56" r="9" fill="#ffffff"/>
+          <circle cx="76" cy="56" r="9" fill="#ffffff"/>
+          <circle cx="46" cy="56" r="4.5" fill="#1e293b"/>
+          <circle cx="74" cy="56" r="4.5" fill="#1e293b"/>
+          <circle cx="52" cy="72" r="2.5" fill="#15803d"/>
+          <circle cx="68" cy="72" r="2.5" fill="#15803d"/>
+          <path d="M46,84 Q60,94 74,84" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    /* ==========================================================================
+       3. CONTENIDO PEDAGÓGICO DE LOS 6 NIVELES
+       ========================================================================== */
+    const LEVELS_META = [
+      {
+        id: 1,
+        theme: 'theme-1',
+        icon: '🌟',
+        title: '¿Qué es un sustantivo?',
+        desc: 'Descubre su definición y clasifica personas, animales, cosas y lugares.'
+      },
+      {
+        id: 2,
+        theme: 'theme-2',
+        icon: '🏷️',
+        title: 'Común o Propio',
+        desc: 'Distingue nombres comunes de los propios (¡atento a la mayúscula!).'
+      },
+      {
+        id: 3,
+        theme: 'theme-3',
+        icon: '🐑',
+        title: 'Individual o Colectivo',
+        desc: '¿Uno solo o un conjunto? Empareja cada individual con su colectivo.'
+      },
+      {
+        id: 4,
+        theme: 'theme-4',
+        icon: '🦋',
+        title: 'Animado o Inanimado',
+        desc: 'Diferencia seres con vida propia de objetos y cosas inanimadas.'
+      },
+      {
+        id: 5,
+        theme: 'theme-5',
+        icon: '⚖️',
+        title: 'Género y Número',
+        desc: 'Practica Masculino/Femenino y Singular/Plural (-s y -es).'
+      },
+      {
+        id: 6,
+        theme: 'theme-6',
+        icon: '🏆',
+        title: '¡Gran Desafío Final!',
+        desc: 'Mezcla de todos los temas para demostrar que eres un maestro.'
+      }
+    ];
+
+    // Banco de preguntas por nivel
+    const QUESTION_BANKS = {
+      // NIVEL 1: Definición + Personas, Animales, Cosas, Lugares + Detectar sustantivo
+      1: [
+        {
+          type: 'choice',
+          tag: 'Clasifica el sustantivo',
+          prompt: '¿Qué nombra este sustantivo?',
+          word: 'bombera',
+          emoji: '👩‍🚒',
+          options: ['Persona', 'Animal', 'Cosa', 'Lugar'],
+          answer: 'Persona',
+          explain: '«Bombera» es un sustantivo que nombra a una persona.'
+        },
+        {
+          type: 'choice',
+          tag: 'Clasifica el sustantivo',
+          prompt: '¿Qué nombra este sustantivo?',
+          word: 'delfín',
+          emoji: '🐬',
+          options: ['Persona', 'Animal', 'Cosa', 'Lugar'],
+          answer: 'Animal',
+          explain: '«Delfín» es un sustantivo que nombra a un animal.'
+        },
+        {
+          type: 'choice',
+          tag: 'Clasifica el sustantivo',
+          prompt: '¿Qué nombra este sustantivo?',
+          word: 'mochila',
+          emoji: '🎒',
+          options: ['Persona', 'Animal', 'Cosa', 'Lugar'],
+          answer: 'Cosa',
+          explain: '«Mochila» es un sustantivo que nombra a una cosa u objeto.'
+        },
+        {
+          type: 'choice',
+          tag: 'Clasifica el sustantivo',
+          prompt: '¿Qué nombra este sustantivo?',
+          word: 'colegio',
+          emoji: '🏫',
+          options: ['Persona', 'Animal', 'Cosa', 'Lugar'],
+          answer: 'Lugar',
+          explain: '«Colegio» es un sustantivo que nombra a un lugar.'
+        },
+        {
+          type: 'choice',
+          tag: 'Detector de sustantivos',
+          prompt: '¿Cuál de estas palabras SÍ es un sustantivo?',
+          word: '¿Cuál es?',
+          emoji: '🔍',
+          options: ['saltar', 'guitarra', 'rápido', 'correr'],
+          answer: 'guitarra',
+          explain: '«Guitarra» es un sustantivo porque nombra una cosa. Saltar y correr son acciones, y rápido es una cualidad.'
+        },
+        {
+          type: 'choice',
+          tag: 'Detector de sustantivos',
+          prompt: '¿Cuál de estas palabras SÍ es un sustantivo?',
+          word: '¿Cuál es?',
+          emoji: '🔍',
+          options: ['azul', 'cantar', 'mariposa', 'alegre'],
+          answer: 'mariposa',
+          explain: '«Mariposa» es un sustantivo porque nombra a un animal.'
+        }
+      ],
+
+      // NIVEL 2: Común o Propio
+      2: [
+        {
+          type: 'choice',
+          tag: 'Común o Propio',
+          prompt: '¿Este sustantivo es Común o Propio?',
+          word: 'Toby',
+          highlightCap: true,
+          emoji: '🐶',
+          options: ['Común', 'Propio'],
+          answer: 'Propio',
+          explain: '«Toby» es un sustantivo PROPIO porque es el nombre concreto de un perro y empieza con mayúscula.'
+        },
+        {
+          type: 'choice',
+          tag: 'Común o Propio',
+          prompt: '¿Este sustantivo es Común o Propio?',
+          word: 'ciudad',
+          emoji: '🏙️',
+          options: ['Común', 'Propio'],
+          answer: 'Común',
+          explain: '«Ciudad» es un sustantivo COMÚN porque se refiere a cualquier ciudad y va en minúscula.'
+        },
+        {
+          type: 'choice',
+          tag: 'Común o Propio',
+          prompt: '¿Este sustantivo es Común o Propio?',
+          word: 'Madrid',
+          highlightCap: true,
+          emoji: '🇪🇸',
+          options: ['Común', 'Propio'],
+          answer: 'Propio',
+          explain: '«Madrid» es un sustantivo PROPIO porque nombra una ciudad concreta y lleva mayúscula.'
+        },
+        {
+          type: 'choice',
+          tag: 'Común o Propio',
+          prompt: '¿Este sustantivo es Común o Propio?',
+          word: 'Lucía',
+          highlightCap: true,
+          emoji: '👧',
+          options: ['Común', 'Propio'],
+          answer: 'Propio',
+          explain: '«Lucía» es un sustantivo PROPIO porque es el nombre de una niña concreta.'
+        },
+        {
+          type: 'choice',
+          tag: 'Común o Propio',
+          prompt: '¿Este sustantivo es Común o Propio?',
+          word: 'río',
+          emoji: '🌊',
+          options: ['Común', 'Propio'],
+          answer: 'Común',
+          explain: '«Río» es un sustantivo COMÚN. En cambio, «Ebro» sería un sustantivo propio.'
+        },
+        {
+          type: 'choice',
+          tag: 'Común o Propio',
+          prompt: '¿Este sustantivo es Común o Propio?',
+          word: 'Teide',
+          highlightCap: true,
+          emoji: '🌋',
+          options: ['Común', 'Propio'],
+          answer: 'Propio',
+          explain: '«Teide» es el nombre PROPIO de una montaña concreta, por eso empieza con mayúscula.'
+        },
+        {
+          type: 'choice',
+          tag: 'Común o Propio',
+          prompt: '¿Este sustantivo es Común o Propio?',
+          word: 'planeta',
+          emoji: '🪐',
+          options: ['Común', 'Propio'],
+          answer: 'Común',
+          explain: '«Planeta» es COMÚN. Si decimos «Marte», entonces es un sustantivo propio.'
+        }
+      ],
+
+      // NIVEL 3: Individual o Colectivo + Emparejar
+      3: [
+        {
+          type: 'choice',
+          tag: 'Individual o Colectivo',
+          prompt: '¿«rebaño» es Individual o Colectivo?',
+          word: 'rebaño',
+          emoji: '🐑🐑🐑',
+          options: ['Individual', 'Colectivo'],
+          answer: 'Colectivo',
+          explain: '«Rebaño» es COLECTIVO porque en singular nombra a un conjunto de ovejas.'
+        },
+        {
+          type: 'choice',
+          tag: 'Individual o Colectivo',
+          prompt: '¿«abeja» es Individual o Colectivo?',
+          word: 'abeja',
+          emoji: '🐝',
+          options: ['Individual', 'Colectivo'],
+          answer: 'Individual',
+          explain: '«Abeja» es INDIVIDUAL porque nombra a una sola. Su colectivo es «enjambre».'
+        },
+        {
+          type: 'choice',
+          tag: 'Busca su pareja colectiva',
+          prompt: '¿Cuál es el sustantivo COLECTIVO de «pez»?',
+          word: 'pez',
+          emoji: '🐟',
+          options: ['banco', 'bosque', 'manada', 'flota'],
+          answer: 'banco',
+          explain: 'Un conjunto de peces se llama «banco» (o cardumen).'
+        },
+        {
+          type: 'choice',
+          tag: 'Busca su pareja colectiva',
+          prompt: '¿Cuál es el sustantivo COLECTIVO de «árbol»?',
+          word: 'árbol',
+          emoji: '🌳',
+          options: ['enjambre', 'bosque', 'orquesta', 'bandada'],
+          answer: 'bosque',
+          explain: 'Un conjunto de muchos árboles se llama «bosque».'
+        },
+        {
+          type: 'choice',
+          tag: 'Busca su pareja colectiva',
+          prompt: '¿Cuál es el sustantivo COLECTIVO de «lobo»?',
+          word: 'lobo',
+          emoji: '🐺',
+          options: ['rebaño', 'flota', 'manada', 'dentadura'],
+          answer: 'manada',
+          explain: 'Un grupo de lobos se llama «manada».'
+        },
+        {
+          type: 'choice',
+          tag: 'Busca su pareja colectiva',
+          prompt: '¿Cuál es el sustantivo COLECTIVO de «estrella»?',
+          word: 'estrella',
+          emoji: '⭐',
+          options: ['constelación', 'orquesta', 'bandada', 'banco'],
+          answer: 'constelación',
+          explain: 'Un conjunto de estrellas forma una «constelación».'
+        },
+        {
+          type: 'choice',
+          tag: 'Busca su pareja colectiva',
+          prompt: '¿Cuál es el sustantivo COLECTIVO de «músico»?',
+          word: 'músico',
+          emoji: '🎻',
+          options: ['flota', 'orquesta', 'dentadura', 'enjambre'],
+          answer: 'orquesta',
+          explain: 'Un conjunto de músicos que tocan juntos se llama «orquesta».'
+        }
+      ],
+
+      // NIVEL 4: Animado o Inanimado
+      4: [
+        {
+          type: 'choice',
+          tag: 'Animado o Inanimado',
+          prompt: '¿Este sustantivo es Animado o Inanimado?',
+          word: 'gato',
+          emoji: '🐱',
+          options: ['Animado', 'Inanimado'],
+          answer: 'Animado',
+          explain: '«Gato» es ANIMADO porque es un animal con vida propia.'
+        },
+        {
+          type: 'choice',
+          tag: 'Animado o Inanimado',
+          prompt: '¿Este sustantivo es Animado o Inanimado?',
+          word: 'guitarra',
+          emoji: '🎸',
+          options: ['Animado', 'Inanimado'],
+          answer: 'Inanimado',
+          explain: '«Guitarra» es INANIMADO porque es un objeto sin vida propia.'
+        },
+        {
+          type: 'choice',
+          tag: 'Animado o Inanimado',
+          prompt: '¿Este sustantivo es Animado o Inanimado?',
+          word: 'elefante',
+          emoji: '🐘',
+          options: ['Animado', 'Inanimado'],
+          answer: 'Animado',
+          explain: '«Elefante» es ANIMADO porque es un ser vivo.'
+        },
+        {
+          type: 'choice',
+          tag: 'Animado o Inanimado',
+          prompt: '¿Este sustantivo es Animado o Inanimado?',
+          word: 'reloj',
+          emoji: '⏰',
+          options: ['Animado', 'Inanimado'],
+          answer: 'Inanimado',
+          explain: '«Reloj» es INANIMADO: aunque se muevan sus agujas, es un objeto sin vida.'
+        },
+        {
+          type: 'choice',
+          tag: 'Animado o Inanimado',
+          prompt: '¿Este sustantivo es Animado o Inanimado?',
+          word: 'mariposa',
+          emoji: '🦋',
+          options: ['Animado', 'Inanimado'],
+          answer: 'Animado',
+          explain: '«Mariposa» es ANIMADO porque es un ser vivo.'
+        },
+        {
+          type: 'choice',
+          tag: 'Animado o Inanimado',
+          prompt: '¿Este sustantivo es Animado o Inanimado?',
+          word: 'puente',
+          emoji: '🌉',
+          options: ['Animado', 'Inanimado'],
+          answer: 'Inanimado',
+          explain: '«Puente» es INANIMADO porque es una construcción sin vida.'
+        }
+      ],
+
+      // NIVEL 5: Género y Número (Selector doble + transformaciones)
+      5: [
+        {
+          type: 'dual',
+          tag: 'Género y Número',
+          prompt: 'Elige el GÉNERO y el NÚMERO de este sustantivo:',
+          word: 'la mochila',
+          emoji: '🎒',
+          gender: 'Femenino',
+          number: 'Singular',
+          explain: '«La mochila» es FEMENINO (lleva "la") y SINGULAR (solo una).'
+        },
+        {
+          type: 'dual',
+          tag: 'Género y Número',
+          prompt: 'Elige el GÉNERO y el NÚMERO de este sustantivo:',
+          word: 'los perros',
+          emoji: '🐶🐶',
+          gender: 'Masculino',
+          number: 'Plural',
+          explain: '«Los perros» es MASCULINO (lleva "los") y PLURAL (son varios, acaba en -s).'
+        },
+        {
+          type: 'dual',
+          tag: 'Género y Número',
+          prompt: 'Elige el GÉNERO y el NÚMERO de este sustantivo:',
+          word: 'las flores',
+          emoji: '🌸🌼',
+          gender: 'Femenino',
+          number: 'Plural',
+          explain: '«Las flores» es FEMENINO (lleva "las") y PLURAL (son varias, acaba en -es).'
+        },
+        {
+          type: 'dual',
+          tag: 'Género y Número',
+          prompt: 'Elige el GÉNERO y el NÚMERO de este sustantivo:',
+          word: 'el león',
+          emoji: '🦁',
+          gender: 'Masculino',
+          number: 'Singular',
+          explain: '«El león» es MASCULINO (lleva "el") y SINGULAR (solo uno).'
+        },
+        {
+          type: 'choice',
+          tag: 'Transforma a Plural',
+          prompt: '¿Cuál es el PLURAL correcto de «árbol»?',
+          word: 'árbol',
+          emoji: '🌳🌳',
+          options: ['árbols', 'árboles', 'árbolas'],
+          answer: 'árboles',
+          explain: 'Como «árbol» acaba en consonante (l), su plural se forma añadiendo -es: «árboles».'
+        },
+        {
+          type: 'choice',
+          tag: 'Cambio de Género',
+          prompt: '¿Cuál es el FEMENINO de «gato»?',
+          word: 'gato',
+          emoji: '🐱',
+          options: ['gata', 'gatos', 'gatito'],
+          answer: 'gata',
+          explain: 'El femenino de «gato» es «gata» (la gata).'
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       4. ESTADO DE LA APLICACIÓN Y LOCALSTORAGE
+       ========================================================================== */
+    const STORAGE_KEY = 'aventura_sustantivos_v1';
+    let appState = {
+      characterId: 'lumi',
+      stars: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }
+    };
+
+    let currentSession = {
+      levelId: 1,
+      questions: [],
+      index: 0,
+      correctCount: 0,
+      streak: 0,
+      maxStreak: 0,
+      answered: false,
+      showingIntro: false,
+      selectedGender: null,
+      selectedNumber: null
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.characterId) appState.characterId = parsed.characterId;
+          if (parsed.stars) appState.stars = { ...appState.stars, ...parsed.stars };
+        }
+      } catch (e) {
+        console.warn('No se pudo cargar localStorage:', e);
+      }
+      updateTotalStarsUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateTotalStarsUI();
+    }
+
+    function updateTotalStarsUI() {
+      const total = Object.values(appState.stars).reduce((a, b) => a + b, 0);
+      document.getElementById('total-stars-display').textContent = `${total} / 18`;
+    }
+
+    function getCurrentCharacter() {
+      return CHARACTERS.find(c => c.id === appState.characterId) || CHARACTERS[0];
+    }
+
+    /* ==========================================================================
+       5. NAVEGACIÓN Y RENDERIZADO DE PANTALLAS
+       ========================================================================== */
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      SoundEngine.click();
+      showScreen('screen-welcome');
+    }
+
+    function goToMap() {
+      SoundEngine.click();
+      renderMap();
+      showScreen('screen-map');
+    }
+
+    function openBook() {
+      SoundEngine.click();
+      document.getElementById('modal-book').classList.add('open');
+    }
+
+    function closeBook() {
+      SoundEngine.click();
+      document.getElementById('modal-book').classList.remove('open');
+    }
+
+    function renderCharacterSelection() {
+      const grid = document.getElementById('character-grid');
+      grid.innerHTML = CHARACTERS.map(c => `
+        <div class="char-card ${c.id === appState.characterId ? 'selected' : ''}" onclick="selectCharacter('${c.id}')">
+          <div class="char-svg-wrap">${c.svg}</div>
+          <div class="char-name">${c.name}</div>
+          <div class="char-desc">${c.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function selectCharacter(id) {
+      SoundEngine.click();
+      appState.characterId = id;
+      saveProgress();
+      renderCharacterSelection();
+    }
+
+    function startAdventure() {
+      SoundEngine.click();
+      // Activamos música suave al empezar si el usuario aún no la tocó
+      if (!SoundEngine.musicEnabled) {
+        toggleMusic();
+      }
+      goToMap();
+    }
+
+    function renderMap() {
+      const char = getCurrentCharacter();
+      document.getElementById('map-companion-svg').innerHTML = char.svg;
+      document.getElementById('map-companion-name').textContent = char.name;
+
+      const grid = document.getElementById('levels-grid');
+      grid.innerHTML = LEVELS_META.map(lvl => {
+        const earned = appState.stars[lvl.id] || 0;
+        const starsHtml = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
+        return `
+          <div class="level-card ${lvl.theme}" onclick="startLevel(${lvl.id})">
+            <div class="level-top">
+              <span class="level-badge">Nivel ${lvl.id}</span>
+              <span class="level-stars" aria-label="${earned} de 3 estrellas">${starsHtml}</span>
+            </div>
+            <div class="level-title-row">
+              <span class="level-icon">${lvl.icon}</span>
+              <h3 class="level-title">${lvl.title}</h3>
+            </div>
+            <p class="level-desc">${lvl.desc}</p>
+            <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 4px;">
+              ${earned > 0 ? '🔄 Jugar otra vez' : '▶️ ¡Jugar!'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       6. LÓGICA DEL JUEGO POR NIVELES
+       ========================================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startLevel(levelId) {
+      SoundEngine.click();
+      let questions = [];
+      if (levelId === 6) {
+        // Gran Desafío Final: mezcla aleatoria de todos los niveles (10 preguntas)
+        const all = [
+          ...QUESTION_BANKS[1],
+          ...QUESTION_BANKS[2],
+          ...QUESTION_BANKS[3],
+          ...QUESTION_BANKS[4],
+          ...QUESTION_BANKS[5]
+        ];
+        questions = shuffleArray(all).slice(0, 10);
+      } else {
+        questions = shuffleArray(QUESTION_BANKS[levelId]);
+      }
+
+      currentSession = {
+        levelId,
+        questions,
+        index: 0,
+        correctCount: 0,
+        streak: 0,
+        maxStreak: 0,
+        answered: false,
+        showingIntro: levelId === 1,
+        selectedGender: null,
+        selectedNumber: null
+      };
+
+      const char = getCurrentCharacter();
+      document.getElementById('game-companion-svg').innerHTML = char.svg;
+      showScreen('screen-game');
+      renderGameStep();
+    }
+
+    function replayCurrentLevel() {
+      startLevel(currentSession.levelId);
+    }
+
+    function setCompanionSpeech(text, mood = 'normal') {
+      const bubble = document.getElementById('companion-speech');
+      const avatar = document.getElementById('game-companion-svg');
+      bubble.innerHTML = text;
+      bubble.className = 'speech-bubble';
+      avatar.className = 'companion-avatar';
+
+      if (mood === 'correct') {
+        bubble.classList.add('correct-msg');
+        avatar.classList.add('happy');
+      } else if (mood === 'wrong') {
+        bubble.classList.add('wrong-msg');
+        avatar.classList.add('think');
+      }
+    }
+
+    function renderGameStep() {
+      const content = document.getElementById('game-content');
+      const total = currentSession.questions.length;
+      const pct = Math.round((currentSession.index / total) * 100);
+      document.getElementById('game-progress').style.width = `${pct}%`;
+      document.getElementById('hud-counter').textContent = `${Math.min(currentSession.index + 1, total)} / ${total}`;
+      document.getElementById('hud-streak').textContent = `🔥 Racha: ${currentSession.streak}`;
+
+      // Pantalla introductoria visual de la definición en Nivel 1
+      if (currentSession.showingIntro) {
+        setCompanionSpeech(`¡Hola! Soy <strong>${getCurrentCharacter().name}</strong>. Antes de empezar, recordemos qué es un sustantivo.`);
+        content.innerHTML = `
+          <div class="intro-definition-card">
+            <h3 style="font-size: 1.5rem; color: #0369a1;">🌟 ¿Qué es un sustantivo?</h3>
+            <div class="def-quote">
+              "Un nombre o sustantivo es una palabra que se utiliza para denominar a <strong>personas</strong>, <strong>animales</strong>, <strong>cosas</strong> o <strong>lugares</strong>."
+            </div>
+            <div class="def-pillars">
+              <div class="pillar"><span>👩‍🚒</span>Personas<br><small>niña, bombera</small></div>
+              <div class="pillar"><span>🐬</span>Animales<br><small>perro, delfín</small></div>
+              <div class="pillar"><span>🎒</span>Cosas<br><small>mochila, reloj</small></div>
+              <div class="pillar"><span>🏔️</span>Lugares<br><small>ciudad, colegio</small></div>
+            </div>
+            <button class="btn btn-success" style="font-size: 1.2rem; padding: 14px 28px;" onclick="beginQuestionsAfterIntro()">
+              ¡Entendido! Vamos a jugar 🚀
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = currentSession.questions[currentSession.index];
+      currentSession.answered = false;
+      currentSession.selectedGender = null;
+      currentSession.selectedNumber = null;
+
+      setCompanionSpeech('Lee con atención y elige la respuesta correcta. ¡Tú puedes!');
+
+      // Resaltar mayúscula inicial si aplica (Nivel 2)
+      let displayWord = q.word;
+      if (q.highlightCap && q.word.length > 0) {
+        displayWord = `<span class="cap-highlight">${q.word[0]}</span>${q.word.slice(1)}`;
+      }
+
+      if (q.type === 'choice') {
+        const optsHtml = q.options.map((opt, idx) => `
+          <button class="option-btn" id="opt-${idx}" onclick="checkChoiceAnswer('${opt.replace(/'/g, "\\'")}', ${idx})">
+            ${opt}
+          </button>
+        `).join('');
+
+        content.innerHTML = `
+          <div class="question-box">
+            <div class="question-tag">${q.tag}</div>
+            <div class="question-prompt">${q.prompt}</div>
+            <div class="word-showcase">
+              <span class="emoji-big">${q.emoji}</span>
+              <span>${displayWord}</span>
+            </div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="next-action-wrap" id="next-wrap"></div>
+          </div>
+        `;
+      } else if (q.type === 'dual') {
+        content.innerHTML = `
+          <div class="question-box">
+            <div class="question-tag">${q.tag}</div>
+            <div class="question-prompt">${q.prompt}</div>
+            <div class="word-showcase">
+              <span class="emoji-big">${q.emoji}</span>
+              <span>${displayWord}</span>
+            </div>
+            <div class="dual-selector-wrap">
+              <div class="selector-group">
+                <h4>1. ¿Cuál es su GÉNERO?</h4>
+                <div class="toggle-row">
+                  <button class="toggle-pill" id="gen-Masculino" onclick="selectDual('gender', 'Masculino')">♂️ Masculino</button>
+                  <button class="toggle-pill" id="gen-Femenino" onclick="selectDual('gender', 'Femenino')">♀️ Femenino</button>
+                </div>
+              </div>
+              <div class="selector-group">
+                <h4>2. ¿Cuál es su NÚMERO?</h4>
+                <div class="toggle-row">
+                  <button class="toggle-pill" id="num-Singular" onclick="selectDual('number', 'Singular')">1️⃣ Singular</button>
+                  <button class="toggle-pill" id="num-Plural" onclick="selectDual('number', 'Plural')">🔢 Plural</button>
+                </div>
+              </div>
+            </div>
+            <div class="next-action-wrap" id="next-wrap">
+              <button class="btn btn-primary" id="btn-check-dual" onclick="checkDualAnswer()" disabled>
+                ✅ Comprobar respuesta
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function beginQuestionsAfterIntro() {
+      SoundEngine.click();
+      currentSession.showingIntro = false;
+      renderGameStep();
+    }
+
+    function selectDual(kind, value) {
+      if (currentSession.answered) return;
+      SoundEngine.click();
+      if (kind === 'gender') {
+        currentSession.selectedGender = value;
+        document.getElementById('gen-Masculino').classList.toggle('selected', value === 'Masculino');
+        document.getElementById('gen-Femenino').classList.toggle('selected', value === 'Femenino');
+      } else {
+        currentSession.selectedNumber = value;
+        document.getElementById('num-Singular').classList.toggle('selected', value === 'Singular');
+        document.getElementById('num-Plural').classList.toggle('selected', value === 'Plural');
+      }
+      const btn = document.getElementById('btn-check-dual');
+      if (btn) btn.disabled = !(currentSession.selectedGender && currentSession.selectedNumber);
+    }
+
+    function checkChoiceAnswer(selected, btnIdx) {
+      if (currentSession.answered) return;
+      currentSession.answered = true;
+      const q = currentSession.questions[currentSession.index];
+      const isCorrect = selected === q.answer;
+
+      // Desactivar botones y marcar correcto/incorrecto
+      q.options.forEach((opt, i) => {
+        const b = document.getElementById(`opt-${i}`);
+        if (!b) return;
+        b.disabled = true;
+        if (opt === q.answer) b.classList.add('correct');
+        else if (i === btnIdx && !isCorrect) b.classList.add('wrong');
+      });
+
+      handleAnswerOutcome(isCorrect, q.explain);
+    }
+
+    function checkDualAnswer() {
+      if (currentSession.answered) return;
+      currentSession.answered = true;
+      const q = currentSession.questions[currentSession.index];
+      const isCorrect =
+        currentSession.selectedGender === q.gender &&
+        currentSession.selectedNumber === q.number;
+
+      handleAnswerOutcome(isCorrect, q.explain);
+    }
+
+    function handleAnswerOutcome(isCorrect, explanation) {
+      if (isCorrect) {
+        SoundEngine.correct();
+        currentSession.correctCount++;
+        currentSession.streak++;
+        if (currentSession.streak > currentSession.maxStreak) {
+          currentSession.maxStreak = currentSession.streak;
+        }
+        launchConfetti(35);
+        const cheers = ['¡Fantástico! 🎉', '¡Genial! 🌟', '¡Súper bien! 🚀', '¡Eres un crack! ⭐'];
+        const cheer = cheers[Math.floor(Math.random() * cheers.length)];
+        setCompanionSpeech(`<strong>${cheer}</strong> ${explanation}`, 'correct');
+      } else {
+        SoundEngine.wrong();
+        currentSession.streak = 0;
+        setCompanionSpeech(`<strong>¡Casi! No pasa nada, así se aprende:</strong> ${explanation}`, 'wrong');
+      }
+
+      document.getElementById('hud-streak').textContent = `🔥 Racha: ${currentSession.streak}`;
+
+      const isLast = currentSession.index === currentSession.questions.length - 1;
+      document.getElementById('next-wrap').innerHTML = `
+        <button class="btn btn-success" style="font-size: 1.15rem; padding: 13px 28px;" onclick="nextQuestion()">
+          ${isLast ? '🏆 Ver resultados' : 'Siguiente pregunta ➡️'}
+        </button>
+      `;
+    }
+
+    function nextQuestion() {
+      SoundEngine.click();
+      currentSession.index++;
+      if (currentSession.index >= currentSession.questions.length) {
+        finishLevel();
+      } else {
+        renderGameStep();
+      }
+    }
+
+    function finishLevel() {
+      SoundEngine.victory();
+      launchConfetti(110);
+
+      const total = currentSession.questions.length;
+      const ratio = currentSession.correctCount / total;
+      let earnedStars = 1;
+      if (ratio >= 0.9) earnedStars = 3;
+      else if (ratio >= 0.65) earnedStars = 2;
+
+      if (earnedStars > (appState.stars[currentSession.levelId] || 0)) {
+        appState.stars[currentSession.levelId] = earnedStars;
+        saveProgress();
+      }
+
+      const char = getCurrentCharacter();
+      document.getElementById('result-companion-svg').innerHTML = char.svg;
+      document.getElementById('result-stars').textContent = '⭐'.repeat(earnedStars) + '☆'.repeat(3 - earnedStars);
+      document.getElementById('res-correct').textContent = `${currentSession.correctCount} / ${total}`;
+      document.getElementById('res-streak').textContent = currentSession.maxStreak;
+      document.getElementById('res-stars-earned').textContent = `${earnedStars} ⭐`;
+
+      const titleEl = document.getElementById('result-title');
+      const msgEl = document.getElementById('result-message');
+
+      if (currentSession.levelId === 6 && earnedStars >= 2) {
+        titleEl.textContent = '🏆 ¡GRAN TROFEO DE LOS SUSTANTIVOS! 🏆';
+        msgEl.textContent = `¡Increíble! ${char.name} y tú habéis superado el Gran Desafío Final. ¡Ya domináis los sustantivos!`;
+      } else if (earnedStars === 3) {
+        titleEl.textContent = '¡Puntuación Perfecta! 🌟';
+        msgEl.textContent = `¡Bravo! Has dominado este nivel como un auténtico experto.`;
+      } else if (earnedStars === 2) {
+        titleEl.textContent = '¡Muy buen trabajo! 👏';
+        msgEl.textContent = `¡Lo has hecho genial! Si quieres conseguir las 3 estrellas, puedes volver a intentarlo.`;
+      } else {
+        titleEl.textContent = '¡Nivel Completado! 💪';
+        msgEl.textContent = `¡Buen esfuerzo! Repasa el Libro Mágico y vuelve a intentarlo para mejorar tu marca.`;
+      }
+
+      showScreen('screen-result');
+    }
+
+    /* ==========================================================================
+       7. EFECTO VISUAL DE CONFETI EN CANVAS
+       ========================================================================== */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let particles = [];
+    let confettiAnimating = false;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 40) {
+      const colors = ['#f43f5e', '#fbbf24', '#22c55e', '#38bdf8', '#a855f7', '#fb923c'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -10 - Math.random() * 60,
+          w: 8 + Math.random() * 7,
+          h: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!confettiAnimating) {
+        confettiAnimating = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles = particles.filter(p => p.y < confettiCanvas.height + 20);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      }
+      if (particles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimating = false;
+      }
+    }
+
+    /* ==========================================================================
+       8. INICIALIZACIÓN
+       ========================================================================== */
+    window.onload = function () {
+      loadProgress();
+      renderCharacterSelection();
+    };
+  </script>
+</body>
+</html>
